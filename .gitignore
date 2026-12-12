@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Run scratch
+*.log
+*.tmp
+*.sqlite3
+
+# Review data is customer data and is never pushed: raw reviews and every
+# labeled set that carries review text (see data/README.md)
+data/*
+!data/README.md
+
+# Pipeline outputs and training runs (contain review text) stay local
+outputs/
+models/runs/
+archive/
+results/
+
+# Presentation material stays local
+presentation/
+/*.pdf
+/*.pptx

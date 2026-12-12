@@ -1,0 +1,21 @@
+# Reason clustering (src/bibim/clustering.py).
+
+# Pair model: maps the distance of two phrases (1 - cosine similarity) to P(same reason).
+# Fitted on labeled phrase pairs. Path from the repo root
+pair_model: models/pair_model.json
+
+# Agglomerative clustering; stop merging when the mean P(same reason) between two clusters falls below this.
+# 0.5 = merge only when "same reason" is more likely than not
+linkage: average
+same_probability: 0.5
+
+# If true, cluster centroids are merged once more with the same rule. Off: centroids are closer than phrases,
+# so this merges distinct reasons together
+merge_centers: false
+
+# Minimum number of reviews for a named reason; smaller clusters are counted together as 'other'
+min_reviews: 3
+
+# Max distinct phrases clustered directly in one bucket (product x aspect x polarity).
+# The most frequent are clustered; the rest join the nearest cluster if P(same reason) >= same_probability, else 'other'
+max_points: 6000

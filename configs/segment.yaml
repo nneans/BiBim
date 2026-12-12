@@ -1,0 +1,20 @@
+# Segmentation (src/bibim/segment.py): word lists.
+# Expressions not listed here are not joined (fails toward fewer joins).
+
+# Vague verdicts naming no aspect: a piece of only these after a connective joins the previous unit
+generic_verdicts: [좋, 괜찮, 만족, 만족하, 만족스럽, 최고, 굿, 짱, 별로, 아쉽, 실망, 실망하, 실망스럽,
+                   나쁘, 훌륭하, 그렇, 그러, 불만, 불만족, 아쉬움]
+
+# Nouns that are verdicts on their own: a piece containing one is never treated as a lead-in
+verdict_nouns: [추천, 강추, 비추, 대박, 존맛, 꿀맛, 감사, 고맙, 재구매, 굿굿, 최고최고, 쓰레기, 최악, 실패, 성공,
+                만족도, 비추천]
+
+# A short piece after '고' that starts with one of these verbs joins the previous unit
+action_verbs: [먹, 사, 구매, 주문, 시키, 구입, 드시, 쓰, 사용, 주]
+action_max_chars: 10
+
+# Repurchase markers: a piece with one is not joined (repurchase is its own opinion)
+repeat_markers: [재, 또, 다시, 계속, 자주, 수시로, 매달, 매번, 늘, 항상]
+
+# Max length of a lone noun treated as a lead-in
+lead_in_noun_max_chars: 3

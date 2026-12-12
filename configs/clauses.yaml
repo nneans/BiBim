@@ -1,0 +1,23 @@
+# Phrase extraction (src/bibim/clauses.py): word lists.
+
+# Intensifier / filler adverbs that do not change meaning: removed. Other adverbs are kept
+# (안, 못, 별로, 전혀, 덜, 더, 잘, 또 ... change the meaning)
+drop_adverbs: [너무, 너무너무, 넘, 넘나, 진짜, 정말, 정말로, 완전, 완전히, 아주, 매우, 엄청, 엄청나게, 되게, 굉장히,
+               무척, 참, 진심, 좀, 조금, 약간, 살짝, 다소, 꽤, 그냥, 걍, 역시, 일단, 우선, 솔직히, 확실히, 암튼,
+               아무튼, 어쨌든, 다만, 근데, 그리고, 그래도, 하지만, 그런데, 그래서, 또한, 게다가]
+
+# Filler interjections: removed. Others are kept (Kiwi tags verdicts such as 강추, 존맛탱 as interjections)
+drop_interjections: [아, 어, 음, 흠, 와, 우와, 오, 하, 하아, 하하, 휴, 에휴, 에고, 아이고, 헐, 네, 예, 자, 뭐, 머, 이, 그, 우, 참]
+
+# Conjunctive adverbs are removed by tag
+drop_word_tags: [MAJ]
+
+# Removed only at the edges of a word: punctuation, emoticons, emoji
+drop_edge_tags: [SF, SP, SE, SO, SW, SS, W_EMOJI, W_URL, W_HASHTAG, W_MENTION]
+
+# Connective endings that split clauses (not when an auxiliary verb follows): cause, condition, listing, contrast
+clause_endings: [아서, 어서, 서, 여서, 니, 으니, 니까, 으니까, 면, 으면, 고, 며, 으며, 나, 으나, 지만, 는데, 은데,
+                 ㄴ데, ᆫ데, 던데, 면서, 으면서, 라서, 이라서, 다가, 더니, 길래, 려고, 으려고, 러, 으러, 도록, 느라]
+
+# Minimum clause length in characters (spaces excluded)
+min_clause_chars: 2

@@ -1,0 +1,33 @@
+# Unit classifier (src/bibim/classifier.py, training.py).
+# Train: python scripts/train.py --seed 1
+name: classifier
+
+# Optional aspect merge {from: to}, applied to gold labels in train/dev/eval. Empty = all 17 aspects
+merge_aspects: {}
+
+model:
+  encoder: models/encoder          # path from the repo root; domain-adapted KcELECTRA
+  max_len: 256                          # [CLS] unit [SEP] review [SEP]; only the review side is truncated
+  dropout: 0.1
+  lora: {r: 16, alpha: 32, dropout: 0.1, targets: [query, key, value, dense]}
+
+train:
+  splits: [train]
+  epochs: 12
+  patience: 3              # early stop after this many epochs without a better dev loss
+  batch_size: 16
+  lr_lora: 2.0e-4
+  lr_head: 1.0e-3
+  weight_decay: 0.01
+  warmup: 0.06
+  grad_clip: 1.0
+  class_weight_cap: 0      # 0 = plain loss; > 0 up-weights rare polarities up to this factor
+  loss_weights: {kinds: 1.0, aspects: 1.0, other: 0.5, severe: 0.5}
+
+decide:
+  hold: 0.5                # an aspect whose top probability is below this is held (not counted as an opinion)
+  kind_threshold: 0.5
+  flag_threshold: 0.5      # other-target and severe flags
+
+eval:
+  bootstrap: 1000          # product-level bootstrap resamples

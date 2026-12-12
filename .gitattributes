@@ -1,0 +1,7 @@
+# Large binaries go through Git LFS
+*.safetensors filter=lfs diff=lfs merge=lfs -text
+*.sh text eol=lf
+
+# The encoder's identity files keep exact bytes.
+models/encoder/*.json -text
+models/encoder/vocab.txt -text

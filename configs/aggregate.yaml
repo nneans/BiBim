@@ -1,0 +1,18 @@
+# Aggregation (src/bibim/aggregate.py).
+
+# A review whose text repeats an earlier copy on the same product within this many minutes is treated as
+# pasted onto several purchases; only the first copy is counted
+repeat_minutes: 10
+
+# Polarities whose reasons are clustered (NEU/AMB are rare and rarely state a reason)
+reason_polarities: [POS, NEG]
+
+# 'Recent' = this many calendar months up to the product's last review month
+recent_months: 3
+
+# A rise is tested only with at least this many earlier months and this many recent reviews for the complaint
+min_earlier_months: 3
+min_recent_reviews: 3
+
+# Benjamini-Hochberg over all tests of one product; q below this = 'rising'
+alpha: 0.05

@@ -1,0 +1,94 @@
+{
+ "id": "bibim-review-schema",
+ "version": "2.1.0",
+ "date": "2026-12-09",
+ "kinds": {
+  "opinion": "opinion",
+  "fact": "fact",
+  "greeting": "greeting or thanks",
+  "tip": "tip for other buyers",
+  "undecidable": "cannot be decided"
+ },
+ "targets": {
+  "current": "this product",
+  "other": "another product",
+  "seller": "the seller in general",
+  "unclear": "unclear"
+ },
+ "aspects": [
+  {
+   "code": "taste",
+   "description": "Flavor, seasoning and smell"
+  },
+  {
+   "code": "texture",
+   "description": "Mouthfeel and physical texture (chewy, crispy, stretchy)"
+  },
+  {
+   "code": "ingredient_composition",
+   "description": "Amount or ratio of a specific ingredient (e.g. too little cheese)"
+  },
+  {
+   "code": "quantity",
+   "description": "Overall amount, weight, count or size"
+  },
+  {
+   "code": "quality",
+   "description": "Condition of the product itself: damage, thawing, defects, foreign matter"
+  },
+  {
+   "code": "freshness",
+   "description": "Explicit freshness or spoilage"
+  },
+  {
+   "code": "shelf_life",
+   "description": "Expiry, production or packing date being short, old or generous"
+  },
+  {
+   "code": "delivery",
+   "description": "Delivery speed, delays and delivery experience"
+  },
+  {
+   "code": "packaging",
+   "description": "Bags, boxes, sealing, leaks and cooling materials"
+  },
+  {
+   "code": "price",
+   "description": "Price level and value for money"
+  },
+  {
+   "code": "cooking_convenience",
+   "description": "Effort, time and tools needed to cook"
+  },
+  {
+   "code": "cooking_result",
+   "description": "Whether cooking succeeds: undercooked, bursts, cannot be cooked as described"
+  },
+  {
+   "code": "description_match",
+   "description": "Difference between the listing or labeling and the actual product"
+  },
+  {
+   "code": "customer_service",
+   "description": "Seller communication, returns, refunds, cancellations and notices"
+  },
+  {
+   "code": "repurchase",
+   "description": "Intention to buy again or to recommend"
+  },
+  {
+   "code": "overall_satisfaction",
+   "description": "Overall satisfaction or dissatisfaction that names no specific aspect"
+  },
+  {
+   "code": "other",
+   "description": "A clear opinion that fits no other aspect"
+  }
+ ],
+ "polarities": {
+  "POS": "positive",
+  "NEG": "negative",
+  "NEU": "neutral",
+  "AMB": "ambivalent"
+ }
+}

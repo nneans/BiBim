@@ -1,0 +1,103 @@
+{
+ "config": {
+  "name": "classifier",
+  "model": {
+   "encoder": "models/encoder",
+   "max_len": 256,
+   "dropout": 0.1,
+   "lora": {
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.1,
+    "targets": [
+     "query",
+     "key",
+     "value",
+     "dense"
+    ]
+   }
+  },
+  "train": {
+   "splits": [
+    "train"
+   ],
+   "epochs": 12,
+   "patience": 3,
+   "batch_size": 16,
+   "lr_lora": 0.0002,
+   "lr_head": 0.001,
+   "weight_decay": 0.01,
+   "warmup": 0.06,
+   "grad_clip": 1.0,
+   "class_weight_cap": 0,
+   "loss_weights": {
+    "kinds": 1.0,
+    "aspects": 1.0,
+    "other": 0.5,
+    "severe": 0.5
+   }
+  },
+  "decide": {
+   "hold": 0.5,
+   "kind_threshold": 0.5,
+   "flag_threshold": 0.5
+  },
+  "eval": {
+   "bootstrap": 1000
+  }
+ },
+ "schema": "2.1.0",
+ "kinds": [
+  "opinion",
+  "fact",
+  "greeting",
+  "tip",
+  "undecidable"
+ ],
+ "aspects": [
+  "taste",
+  "texture",
+  "ingredient_composition",
+  "quantity",
+  "quality",
+  "freshness",
+  "shelf_life",
+  "delivery",
+  "packaging",
+  "price",
+  "cooking_convenience",
+  "cooking_result",
+  "description_match",
+  "customer_service",
+  "repurchase",
+  "overall_satisfaction",
+  "other"
+ ],
+ "classes": [
+  "none",
+  "POS",
+  "NEG",
+  "NEU",
+  "AMB"
+ ],
+ "seed": 3,
+ "limit": null,
+ "best_dev_loss": 1.52287898711937,
+ "epochs_run": 7,
+ "calibration": {
+  "t_aspect": 1.211830496788025,
+  "t_kind": 1.1188064813613892,
+  "fitted_on": "dev",
+  "units": 388,
+  "aspect_nll": {
+   "before": 0.07974618673324585,
+   "after": 0.07667296379804611
+  },
+  "kind_nll": {
+   "before": 0.1105676218867302,
+   "after": 0.1093752533197403
+  }
+ },
+ "train_units": 4812,
+ "dev_units": 441
+}

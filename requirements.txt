@@ -1,0 +1,13 @@
+# Python 3.11. torch: install the build that matches your GPU first (https://pytorch.org).
+numpy
+pandas
+pyarrow
+scipy
+scikit-learn
+PyYAML
+torch
+transformers
+safetensors
+peft==0.21.2
+kiwipiepy==0.24.0
+sentence-transformers==6.1.0
